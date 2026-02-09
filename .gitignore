@@ -26,3 +26,6 @@ dist-ssr
 # deploy keys (local)
 .ssh_deploy_key
 .ssh_deploy_key.pub
+
+# local deploy keys
+.deploykeys/
