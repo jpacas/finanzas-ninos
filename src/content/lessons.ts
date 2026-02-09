@@ -6,14 +6,16 @@ export type Lesson = {
   story: string[];
   keyIdeas: string[];
   activity: string;
+  game?: 'needs-wants' | 'jars';
 };
 
 export const lessons: Lesson[] = [
   {
     id: 'needs-vs-wants',
     title: 'Necesidades vs. Deseos',
-    ageRange: '6–10',
-    minutes: 5,
+    ageRange: '6–8',
+    minutes: 6,
+    game: 'needs-wants',
     story: [
       'Sofi tiene 10 monedas. Quiere un helado, pero también necesita su cuaderno para la escuela.',
       'Aprende a separar lo que NECESITA de lo que DESEA.'
@@ -28,7 +30,7 @@ export const lessons: Lesson[] = [
   {
     id: 'save-and-goals',
     title: 'Ahorrar para una Meta',
-    ageRange: '6–10',
+    ageRange: '6–8',
     minutes: 6,
     story: [
       'Leo quiere una bicicleta. Cuesta 50 monedas.',
@@ -44,8 +46,9 @@ export const lessons: Lesson[] = [
   {
     id: 'money-jars',
     title: 'Los 3 Frascos: Gastar, Ahorrar, Compartir',
-    ageRange: '6–10',
+    ageRange: '6–8',
     minutes: 7,
+    game: 'jars',
     story: [
       'Maya recibe 12 monedas. Las divide en 3 frascos para no gastarlas todas.',
       'Así aprende a planear sin dejar de disfrutar.'

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Quiz } from '../content/quizzes';
 
-export function QuizView({ quiz }: { quiz: Quiz }) {
+export function QuizView({ quiz, onFinish }: { quiz: Quiz; onFinish?: (result: { correct: number; total: number }) => void }) {
   const [i, setI] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -15,11 +15,28 @@ export function QuizView({ quiz }: { quiz: Quiz }) {
   }, [correct, quiz.questions.length]);
 
   if (done) {
+    const total = quiz.questions.length;
     return (
       <div style={{ marginTop: 16, padding: 16, borderRadius: 12, border: '1px solid rgba(255,255,255,0.15)' }}>
         <div style={{ fontWeight: 900, fontSize: 18 }}>¡Listo!</div>
         <div style={{ opacity: 0.85, marginTop: 8 }}>Puntaje: {scoreText}</div>
         <div style={{ opacity: 0.85, marginTop: 8 }}>Tip: repite el quiz mañana para recordar mejor.</div>
+        {onFinish && (
+          <button
+            onClick={() => onFinish({ correct, total })}
+            style={{
+              marginTop: 12,
+              padding: '10px 12px',
+              borderRadius: 10,
+              border: '1px solid rgba(255,255,255,0.15)',
+              background: 'rgba(0,200,120,0.18)',
+              cursor: 'pointer',
+              fontWeight: 900,
+            }}
+          >
+            Guardar resultado
+          </button>
+        )}
       </div>
     );
   }
