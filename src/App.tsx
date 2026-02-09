@@ -7,8 +7,9 @@ import { LessonCard } from './components/LessonCard';
 import { QuizView } from './components/QuizView';
 import { GameNeedsWants } from './components/GameNeedsWants';
 import { GameJars } from './components/GameJars';
+import { GamePiggyBank } from './components/GamePiggyBank';
 import { ParentPanel } from './components/ParentPanel';
-import { awardStars, loadProgress, markLessonCompleted, saveProgress, setQuizScore, type Progress } from './lib/progress';
+import { awardCoins, awardStars, loadProgress, markLessonCompleted, saveProgress, setQuizScore, type Progress } from './lib/progress';
 
 type View =
   | { kind: 'home' }
@@ -22,7 +23,7 @@ function App() {
     try {
       return loadProgress();
     } catch {
-      return { completedLessons: {}, stars: 0, quizScores: {} };
+      return { completedLessons: {}, stars: 0, coins: 0, quizScores: {} };
     }
   });
 
@@ -45,7 +46,9 @@ function App() {
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontWeight: 900, fontSize: 20 }}>Educación financiera (6–8)</div>
-          <div style={{ opacity: 0.8, fontSize: 12 }}>Mini‑juegos + quizzes · ⭐ {progress.stars || 0}</div>
+          <div style={{ opacity: 0.8, fontSize: 12 }}>
+            Mini‑juegos + quizzes · 🪙 {progress.coins || 0} · ⭐ {progress.stars || 0}
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button
@@ -150,6 +153,7 @@ function App() {
               onWin={(stars) => {
                 const p = { ...progress, completedLessons: { ...progress.completedLessons }, quizScores: { ...progress.quizScores } };
                 awardStars(p, stars);
+                awardCoins(p, stars * 2);
                 saveProgress(p);
                 setProgress(p);
               }}
@@ -161,6 +165,19 @@ function App() {
               onWin={(stars) => {
                 const p = { ...progress, completedLessons: { ...progress.completedLessons }, quizScores: { ...progress.quizScores } };
                 awardStars(p, stars);
+                awardCoins(p, stars * 2);
+                saveProgress(p);
+                setProgress(p);
+              }}
+            />
+          )}
+
+          {activeLesson.game === 'piggy' && (
+            <GamePiggyBank
+              onWin={({ coinsEarned, starsEarned }) => {
+                const p = { ...progress, completedLessons: { ...progress.completedLessons }, quizScores: { ...progress.quizScores } };
+                awardStars(p, starsEarned);
+                awardCoins(p, coinsEarned);
                 saveProgress(p);
                 setProgress(p);
               }}
@@ -174,6 +191,7 @@ function App() {
                 const p = { ...progress, completedLessons: { ...progress.completedLessons }, quizScores: { ...progress.quizScores } };
                 setQuizScore(p, activeQuiz.id, correct, total);
                 awardStars(p, correct === total ? 2 : 1);
+                awardCoins(p, correct === total ? 5 : 3);
                 saveProgress(p);
                 setProgress(p);
               }}
@@ -230,7 +248,7 @@ function App() {
                 quizzes={quizzes}
                 onReset={() => {
                   if (!confirm('¿Seguro que deseas reiniciar el progreso?')) return;
-                  const p: Progress = { completedLessons: {}, stars: 0, quizScores: {} };
+                  const p: Progress = { completedLessons: {}, stars: 0, coins: 0, quizScores: {} };
                   saveProgress(p);
                   setProgress(p);
                 }}

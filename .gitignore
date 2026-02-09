@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# deploy keys (local)
+.ssh_deploy_key
+.ssh_deploy_key.pub

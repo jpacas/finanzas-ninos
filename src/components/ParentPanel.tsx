@@ -39,6 +39,10 @@ export function ParentPanel({
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginTop: 14 }}>
         <div style={{ padding: 12, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)' }}>
+          <div style={{ opacity: 0.8, fontSize: 12 }}>Monedas</div>
+          <div style={{ fontWeight: 900, fontSize: 26 }}>{progress.coins || 0}</div>
+        </div>
+        <div style={{ padding: 12, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)' }}>
           <div style={{ opacity: 0.8, fontSize: 12 }}>Estrellas</div>
           <div style={{ fontWeight: 900, fontSize: 26 }}>{progress.stars || 0}</div>
         </div>

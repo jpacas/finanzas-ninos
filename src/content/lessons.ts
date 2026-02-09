@@ -6,7 +6,7 @@ export type Lesson = {
   story: string[];
   keyIdeas: string[];
   activity: string;
-  game?: 'needs-wants' | 'jars';
+  game?: 'needs-wants' | 'jars' | 'piggy';
 };
 
 export const lessons: Lesson[] = [
@@ -29,9 +29,10 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'save-and-goals',
-    title: 'Ahorrar para una Meta',
+    title: 'Ahorrar para una Meta (Alcancía)',
     ageRange: '6–8',
-    minutes: 6,
+    minutes: 7,
+    game: 'piggy',
     story: [
       'Leo quiere una bicicleta. Cuesta 50 monedas.',
       'Decide ahorrar 5 monedas por semana. ¿Cuántas semanas necesita?'
