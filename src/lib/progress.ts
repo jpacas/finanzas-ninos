@@ -9,6 +9,8 @@ export type Progress = {
 
 const KEY = 'finanzasNinos.progress.v1';
 
+// NOTE: coins are also used by the Phaser 2D world as a shared currency.
+
 export function loadProgress(): Progress {
   try {
     const raw = localStorage.getItem(KEY);

@@ -10,6 +10,7 @@ import { GamePiggyBank } from './components/GamePiggyBank';
 import { ParentPanel } from './components/ParentPanel';
 import { CharacterPicker } from './components/CharacterPicker';
 import { WorldMap } from './components/WorldMap';
+import { Game2D } from './components/Game2D';
 import { characters } from './content/characters';
 import { worlds } from './content/worlds';
 import { awardCoins, awardStars, loadProgress, markLessonCompleted, saveProgress, setQuizScore, spendCoins, type Progress, unlockLevel } from './lib/progress';
@@ -17,7 +18,8 @@ import { awardCoins, awardStars, loadProgress, markLessonCompleted, saveProgress
 type View =
   | { kind: 'map' }
   | { kind: 'lesson'; lessonId: string }
-  | { kind: 'parent' };
+  | { kind: 'parent' }
+  | { kind: 'world2d' };
 
 function App() {
   const [view, setView] = useState<View>({ kind: 'map' });
@@ -89,12 +91,25 @@ function App() {
                 background: 'linear-gradient(135deg, rgba(0,229,255,0.18), rgba(255,0,245,0.14))',
                 boxShadow: '0 14px 40px rgba(0,0,0,0.35)'
               }}>
-                <div style={{ fontWeight: 1100, fontSize: 18 }}>Mapa de Mundos</div>
-                <div style={{ opacity: 0.9, marginTop: 6 }}>
-                  Desbloquea niveles pagando monedas 🪙. ¡Juega y gana más!
-                </div>
-                <div style={{ opacity: 0.8, marginTop: 8, fontSize: 12 }}>
-                  Tip: el primer nivel del Mundo 1 es gratis.
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <div>
+                    <div style={{ fontWeight: 1100, fontSize: 18 }}>Mapa de Mundos</div>
+                    <div style={{ opacity: 0.9, marginTop: 6 }}>
+                      Desbloquea niveles pagando monedas 🪙. ¡Juega y gana más!
+                    </div>
+                    <div style={{ opacity: 0.8, marginTop: 8, fontSize: 12 }}>
+                      Tip: el primer nivel del Mundo 1 es gratis.
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setView({ kind: 'world2d' })}
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(255,183,3,0.28), rgba(0,229,255,0.20))',
+                      fontWeight: 1100,
+                    }}
+                  >
+                    🎮 Mundo 2D
+                  </button>
                 </div>
               </section>
 
@@ -164,14 +179,6 @@ function App() {
                   saveProgress(p);
                   setProgress(p);
                 }}
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: 10,
-                  border: '1px solid rgba(255,255,255,0.15)',
-                  background: 'rgba(255,255,255,0.08)',
-                  cursor: 'pointer',
-                  fontWeight: 900,
-                }}
               >
                 Marcar como completada
               </button>
@@ -227,6 +234,26 @@ function App() {
               }}
             />
           )}
+        </main>
+      )}
+
+      {view.kind === 'world2d' && (
+        <main style={{ marginTop: 16 }}>
+          <Game2D
+            onExit={() => setView({ kind: 'map' })}
+            onCoinsSync={(coins) => {
+              // sync shared currency into app progress
+              const p = {
+                ...progress,
+                coins,
+                unlockedLevels: { ...(progress.unlockedLevels || {}) },
+                completedLessons: { ...(progress.completedLessons || {}) },
+                quizScores: { ...(progress.quizScores || {}) },
+              };
+              saveProgress(p);
+              setProgress(p);
+            }}
+          />
         </main>
       )}
 
